@@ -2280,10 +2280,12 @@ webmail:
   logLevel: ""
 
   ## Pod image
+  ## @param webmail.image.registry Registry to pull the webmail image from (defaults to the global `imageRegistry`)
   ## @param webmail.image.repository Pod image repository
   ## @param webmail.image.tag Pod image tag (defaults to `mailuVersion` if set, otherwise `Chart.AppVersion`)
   ## @param webmail.image.pullPolicy Pod image pull policy
   image:
+    registry: ""
     repository: mailu/webmail
     tag: ""
     pullPolicy: IfNotPresent
