@@ -72,7 +72,7 @@ spec:
       {{- end }}
       containers:
         - name: webmail
-          image: {{ .Values.imageRegistry }}/{{ .Values.webmail.image.repository }}:{{ default (include "mailu.version" .) .Values.webmail.image.tag }}
+          image: {{ .Values.webmail.image.registry | default .Values.imageRegistry }}/{{ .Values.webmail.image.repository }}:{{ default (include "mailu.version" .) .Values.webmail.image.tag }}
           imagePullPolicy: {{ .Values.webmail.image.pullPolicy }}
           {{- if .Values.webmail.containerSecurityContext.enabled }}
           securityContext: {{- omit .Values.webmail.containerSecurityContext "enabled" | toYaml | nindent 12 }}
