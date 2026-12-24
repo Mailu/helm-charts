@@ -52,6 +52,12 @@ spec:
     - name: sieve
       port: 14190
       protocol: TCP
+    {{- if and .Values.webmail.enabled .Values.webdav.enabled }}
+    # Used by webmail to reach WebDAV; must never be published outside the cluster
+    - name: webdav
+      port: 8081
+      protocol: TCP
+    {{- end }}
     - name: https
       port: 443
       protocol: TCP

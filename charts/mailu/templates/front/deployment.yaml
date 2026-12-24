@@ -161,6 +161,11 @@ spec:
             - name: sieve
               containerPort: 14190
               protocol: TCP
+            {{- if and .Values.webmail.enabled .Values.webdav.enabled }}
+            - name: webdav
+              containerPort: 8081
+              protocol: TCP
+            {{- end }}
             {{ if not .Values.ingress.enabled }}
             - name: https
               containerPort: 443
