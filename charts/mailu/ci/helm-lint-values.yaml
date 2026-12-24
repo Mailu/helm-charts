@@ -137,33 +137,52 @@ dovecot:
       #
       # Unlike old stats, the new statistics do not require any plugins loaded.
       #
-      # See https://doc.dovecot.org/2.3/configuration_manual/stats/ for more details.
+      # See https://doc.dovecot.org/2.4.0/core/config/statistics.html for more details.
 
       ##
       ## Example metrics
       ##
 
       metric auth_success {
-        filter = event=auth_request_finished AND success=yes
+        filter = (event=auth_request_finished AND success=yes)
       }
 
       metric auth_failures {
-        filter = event=auth_request_finished AND NOT success=yes
+        filter = (event=auth_request_finished AND NOT success=yes)
       }
 
       metric imap_command {
         filter = event=imap_command_finished
-        group_by = cmd_name tagged_reply_state
+        group_by cmd_name {
+        }
+        group_by tagged_reply_state {
+        }
       }
 
       metric smtp_command {
         filter = event=smtp_server_command_finished
-        group_by = cmd_name status_code duration:exponential:1:5:10
+        group_by cmd_name {
+        }
+        group_by status_code {
+        }
+        group_by duration {
+          method exponential {
+            min_magnitude = 1
+            max_magnitude = 5
+            base = 10
+          }
+        }
       }
 
       metric mail_delivery {
         filter = event=mail_delivery_finished
-        group_by = duration:exponential:1:5:10
+        group_by duration {
+          method exponential {
+            min_magnitude = 1
+            max_magnitude = 5
+            base = 10
+          }
+        }
       }
 
       ##
@@ -173,7 +192,7 @@ dovecot:
       # To allow access to statistics with Prometheus, enable http listener
       # on stats process. Stats will be available on /metrics path.
       #
-      # See https://doc.dovecot.org/2.3/configuration_manual/stats/openmetrics/ for more
+      # See https://doc.dovecot.org/2.4.0/core/config/statistics.html#openmetrics for more
       # details.
 
       service stats {
