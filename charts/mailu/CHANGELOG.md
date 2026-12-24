@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.8.1](https://github.com/Mailu/helm-charts/compare/mailu-2.8.0...mailu-2.8.1) (2026-12-24)
+
+
+### Bug Fixes
+
+* **chart:** pass explicit false values to Mailu and make the ClamAV probes real ([#625](https://github.com/Mailu/helm-charts/issues/625)) ([5985abd](https://github.com/Mailu/helm-charts/commit/5985abd9789e417baa2e0ec9a905aa60fe89aeef))
+* **github-release:** update release mailu/mailu ( 2024.06.58 ➔ 2024.06.82 ) ([#614](https://github.com/Mailu/helm-charts/issues/614)) ([bebd33e](https://github.com/Mailu/helm-charts/commit/bebd33ebd1c862f97667a7b700ececa9a6a39168))
+
 ## [2.8.0](https://github.com/Mailu/helm-charts/compare/mailu-2.7.3...mailu-2.8.0) (2026-09-19)
 
 
