@@ -2576,7 +2576,7 @@ webdav:
     initialDelaySeconds: 10
     periodSeconds: 10
     successThreshold: 1
-    timeoutSeconds: 1
+    timeoutSeconds: 5
 
   ## Readiness probe values
   ## ref: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#container-probes
@@ -2592,7 +2592,7 @@ webdav:
     initialDelaySeconds: 10
     periodSeconds: 10
     successThreshold: 1
-    timeoutSeconds: 1
+    timeoutSeconds: 5
 
   ## Startup probe values
   ## ref: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#container-probes
@@ -2608,7 +2608,7 @@ webdav:
     initialDelaySeconds: 10
     periodSeconds: 10
     successThreshold: 1
-    timeoutSeconds: 1
+    timeoutSeconds: 5
 
   ## @param webdav.podLabels Add extra labels to pod
   ## ref: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/
@@ -2779,7 +2779,7 @@ fetchmail:
     initialDelaySeconds: 10
     periodSeconds: 10
     successThreshold: 1
-    timeoutSeconds: 1
+    timeoutSeconds: 5
 
   ## Readiness probe values
   ## ref: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#container-probes
@@ -2795,7 +2795,7 @@ fetchmail:
     initialDelaySeconds: 10
     periodSeconds: 10
     successThreshold: 1
-    timeoutSeconds: 1
+    timeoutSeconds: 5
 
   ## Startup probe values
   ## ref: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#container-probes
@@ -2811,7 +2811,7 @@ fetchmail:
     initialDelaySeconds: 10
     periodSeconds: 10
     successThreshold: 1
-    timeoutSeconds: 1
+    timeoutSeconds: 5
 
   ## @param fetchmail.podLabels Add extra labels to pod
   ## ref: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/
