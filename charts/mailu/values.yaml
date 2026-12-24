@@ -2596,6 +2596,9 @@ webdav:
 
   ## Startup probe values
   ## ref: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#container-probes
+  ## The image sets the owner of all stored files before the service starts, which takes time on a large or slow volume.
+  ## Liveness does not count until this probe succeeds. The time allowed is failureThreshold x periodSeconds:
+  ## 60 x 10 s = 600 s (10 minutes).
   ## @param webdav.startupProbe.enabled Enable startupProbe
   ## @param webdav.startupProbe.initialDelaySeconds Initial delay seconds for startupProbe
   ## @param webdav.startupProbe.periodSeconds Period seconds for startupProbe
@@ -2603,8 +2606,8 @@ webdav:
   ## @param webdav.startupProbe.failureThreshold Failure threshold for startupProbe
   ## @param webdav.startupProbe.successThreshold Success threshold for startupProbe
   startupProbe:
-    enabled: false
-    failureThreshold: 3
+    enabled: true
+    failureThreshold: 60
     initialDelaySeconds: 10
     periodSeconds: 10
     successThreshold: 1

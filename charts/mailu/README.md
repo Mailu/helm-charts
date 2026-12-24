@@ -847,11 +847,11 @@ helm uninstall mailu --namespace=mailu-mailserver
 | `webdav.readinessProbe.timeoutSeconds`         | Timeout seconds for readinessProbe                                                    | `5`                 |
 | `webdav.readinessProbe.failureThreshold`       | Failure threshold for readinessProbe                                                  | `3`                 |
 | `webdav.readinessProbe.successThreshold`       | Success threshold for readinessProbe                                                  | `1`                 |
-| `webdav.startupProbe.enabled`                  | Enable startupProbe                                                                   | `false`             |
+| `webdav.startupProbe.enabled`                  | Enable startupProbe                                                                   | `true`              |
 | `webdav.startupProbe.initialDelaySeconds`      | Initial delay seconds for startupProbe                                                | `10`                |
 | `webdav.startupProbe.periodSeconds`            | Period seconds for startupProbe                                                       | `10`                |
 | `webdav.startupProbe.timeoutSeconds`           | Timeout seconds for startupProbe                                                      | `5`                 |
-| `webdav.startupProbe.failureThreshold`         | Failure threshold for startupProbe                                                    | `3`                 |
+| `webdav.startupProbe.failureThreshold`         | Failure threshold for startupProbe                                                    | `60`                |
 | `webdav.startupProbe.successThreshold`         | Success threshold for startupProbe                                                    | `1`                 |
 | `webdav.podLabels`                             | Add extra labels to pod                                                               | `{}`                |
 | `webdav.podAnnotations`                        | Add extra annotations to the pod                                                      | `{}`                |
