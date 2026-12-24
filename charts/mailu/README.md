@@ -620,73 +620,73 @@ helm uninstall mailu --namespace=mailu-mailserver
 
 ### rspamd parameters
 
-| Name                                           | Description                                                                           | Value               |
-| ---------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------- |
-| `rspamd.enabled`                               | Enable rspamd                                                                         | `true`              |
-| `rspamd.overrides`                             | Enable rspamd overrides                                                               | `{}`                |
-| `rspamd.antivirusAction`                       | Action to take when an virus is detected. Possible values: `reject` or `discard`      | `discard`           |
-| `rspamd.logLevel`                              | Override default log level                                                            | `""`                |
-| `rspamd.image.repository`                      | Pod image repository                                                                  | `mailu/rspamd`      |
-| `rspamd.image.tag`                             | Pod image tag (defaults to `mailuVersion` if set, otherwise `Chart.AppVersion`)       | `""`                |
-| `rspamd.image.pullPolicy`                      | Pod image pull policy                                                                 | `IfNotPresent`      |
-| `rspamd.persistence.size`                      | Pod pvc size                                                                          | `1Gi`               |
-| `rspamd.persistence.storageClass`              | Pod pvc storage class                                                                 | `""`                |
-| `rspamd.persistence.accessModes`               | Pod pvc access modes                                                                  | `["ReadWriteOnce"]` |
-| `rspamd.persistence.claimNameOverride`         | Pod pvc name override                                                                 | `""`                |
-| `rspamd.persistence.annotations`               | Pod pvc annotations                                                                   | `{}`                |
-| `rspamd.persistence.existingClaim`             | Pod pvc existing claim name                                                           | `""`                |
-| `rspamd.resources.limits`                      | The resources limits for the container                                                | `{}`                |
-| `rspamd.resources.requests`                    | The requested resources for the container                                             | `{}`                |
-| `rspamd.livenessProbe.enabled`                 | Enable livenessProbe                                                                  | `true`              |
-| `rspamd.livenessProbe.failureThreshold`        | Failure threshold for livenessProbe                                                   | `3`                 |
-| `rspamd.livenessProbe.initialDelaySeconds`     | Initial delay seconds for livenessProbe                                               | `10`                |
-| `rspamd.livenessProbe.periodSeconds`           | Period seconds for livenessProbe                                                      | `10`                |
-| `rspamd.livenessProbe.successThreshold`        | Success threshold for livenessProbe                                                   | `1`                 |
-| `rspamd.livenessProbe.timeoutSeconds`          | Timeout seconds for livenessProbe                                                     | `1`                 |
-| `rspamd.readinessProbe.enabled`                | Enable readinessProbe                                                                 | `true`              |
-| `rspamd.readinessProbe.initialDelaySeconds`    | Initial delay seconds for readinessProbe                                              | `10`                |
-| `rspamd.readinessProbe.periodSeconds`          | Period seconds for readinessProbe                                                     | `10`                |
-| `rspamd.readinessProbe.timeoutSeconds`         | Timeout seconds for readinessProbe                                                    | `1`                 |
-| `rspamd.readinessProbe.failureThreshold`       | Failure threshold for readinessProbe                                                  | `3`                 |
-| `rspamd.readinessProbe.successThreshold`       | Success threshold for readinessProbe                                                  | `1`                 |
-| `rspamd.startupProbe.enabled`                  | Enable startupProbe                                                                   | `true`              |
-| `rspamd.startupProbe.initialDelaySeconds`      | Initial delay seconds for startupProbe                                                | `10`                |
-| `rspamd.startupProbe.periodSeconds`            | Period seconds for startupProbe                                                       | `10`                |
-| `rspamd.startupProbe.timeoutSeconds`           | Timeout seconds for startupProbe                                                      | `5`                 |
-| `rspamd.startupProbe.failureThreshold`         | Failure threshold for startupProbe                                                    | `90`                |
-| `rspamd.startupProbe.successThreshold`         | Success threshold for startupProbe                                                    | `1`                 |
-| `rspamd.podLabels`                             | Add extra labels to pod                                                               | `{}`                |
-| `rspamd.podAnnotations`                        | Add extra annotations to the pod                                                      | `{}`                |
-| `rspamd.nodeSelector`                          | Node labels selector for pod assignment                                               | `{}`                |
-| `rspamd.initContainers`                        | Add additional init containers to the pod                                             | `[]`                |
-| `rspamd.priorityClassName`                     | Pods' priorityClassName                                                               | `""`                |
-| `rspamd.podSecurityContext.enabled`            | Enabled pods' Security Context                                                        | `false`             |
-| `rspamd.podSecurityContext.fsGroup`            | Set pods' Security Context fsGroup                                                    | `1001`              |
-| `rspamd.containerSecurityContext.enabled`      | Enabled containers' Security Context                                                  | `false`             |
-| `rspamd.containerSecurityContext.runAsUser`    | Set containers' Security Context runAsUser                                            | `1001`              |
-| `rspamd.containerSecurityContext.runAsNonRoot` | Set container's Security Context runAsNonRoot                                         | `false`             |
-| `rspamd.terminationGracePeriodSeconds`         | In seconds, time given to the pod to terminate gracefully                             | `2`                 |
-| `rspamd.dnsPolicy`                             | DNS Policy of the rspamd pod (`Default`, `ClusterFirst`, `ClusterFirstWithHostNet` and `None`)              |
-| `rspamd.dnsConfig`                             | DNS settings for the rspamd pod                                                       | `{}`                |
-| `rspamd.affinity`                              | Affinity for rspamd pod assignment                                                    | `{}`                |
-| `rspamd.tolerations`                           | Tolerations for pod assignment                                                        | `[]`                |
-| `rspamd.revisionHistoryLimit`                  | Configure the revisionHistoryLimit of the deployment                                  | `3`                 |
-| `rspamd.hostAliases`                           | Pod pod host aliases                                                                  | `[]`                |
-| `rspamd.schedulerName`                         | Name of the k8s scheduler (other than default)                                        | `""`                |
-| `rspamd.service.annotations`                   | Rspamd service annotations                                                            | `{}`                |
-| `rspamd.serviceMonitor.enabled`                | If true, a serviceMonitor will be created for Rspamd                                  | `false`             |
-| `rspamd.serviceMonitor.annotations`            | Rspamd serviceMonitor annotations                                                     | `{}`                |
-| `rspamd.serviceMonitor.interval`               | Rspamd serviceMonitor scrape interval                                                 | `""`                |
-| `rspamd.serviceMonitor.metricRelabelings`      | MetricRelabelConfigs to apply to samples after scraping, but before ingestion.        | `[]`                |
-| `rspamd.serviceMonitor.relabelings`            | RelabelConfigs to apply to samples before scraping                                    | `[]`                |
-| `rspamd.topologySpreadConstraints`             | Topology Spread Constraints for pod assignment                                        | `[]`                |
-| `rspamd.updateStrategy.type`                   | Can be set to RollingUpdate or OnDelete                                               | `RollingUpdate`     |
-| `rspamd.extraEnvVars`                          | Extra environment variable to pass to the running container                           | `[]`                |
-| `rspamd.extraEnvVarsCM`                        | Name of existing ConfigMap containing extra environment variables to mount in the pod | `""`                |
-| `rspamd.extraEnvVarsSecret`                    | Name of existing Secret containing extra environment variables to mount in the pod    | `""`                |
-| `rspamd.extraVolumeMounts`                     | Optionally specify extra list of additional volumeMounts for the pod                  | `[]`                |
-| `rspamd.extraVolumes`                          | Optionally specify extra list of additional volumes for the pod(s)                    | `[]`                |
-| `rspamd.extraContainers`                       | Add additional containers to the pod                                                  | `[]`                |
+| Name                                           | Description                                                                                    | Value               |
+| ---------------------------------------------- | ---------------------------------------------------------------------------------------------- | ------------------- |
+| `rspamd.enabled`                               | Enable rspamd                                                                                  | `true`              |
+| `rspamd.overrides`                             | Enable rspamd overrides                                                                        | `{}`                |
+| `rspamd.antivirusAction`                       | Action to take when an virus is detected. Possible values: `reject` or `discard`               | `discard`           |
+| `rspamd.logLevel`                              | Override default log level                                                                     | `""`                |
+| `rspamd.image.repository`                      | Pod image repository                                                                           | `mailu/rspamd`      |
+| `rspamd.image.tag`                             | Pod image tag (defaults to `mailuVersion` if set, otherwise `Chart.AppVersion`)                | `""`                |
+| `rspamd.image.pullPolicy`                      | Pod image pull policy                                                                          | `IfNotPresent`      |
+| `rspamd.persistence.size`                      | Pod pvc size                                                                                   | `1Gi`               |
+| `rspamd.persistence.storageClass`              | Pod pvc storage class                                                                          | `""`                |
+| `rspamd.persistence.accessModes`               | Pod pvc access modes                                                                           | `["ReadWriteOnce"]` |
+| `rspamd.persistence.claimNameOverride`         | Pod pvc name override                                                                          | `""`                |
+| `rspamd.persistence.annotations`               | Pod pvc annotations                                                                            | `{}`                |
+| `rspamd.persistence.existingClaim`             | Pod pvc existing claim name                                                                    | `""`                |
+| `rspamd.resources.limits`                      | The resources limits for the container                                                         | `{}`                |
+| `rspamd.resources.requests`                    | The requested resources for the container                                                      | `{}`                |
+| `rspamd.livenessProbe.enabled`                 | Enable livenessProbe                                                                           | `true`              |
+| `rspamd.livenessProbe.failureThreshold`        | Failure threshold for livenessProbe                                                            | `3`                 |
+| `rspamd.livenessProbe.initialDelaySeconds`     | Initial delay seconds for livenessProbe                                                        | `10`                |
+| `rspamd.livenessProbe.periodSeconds`           | Period seconds for livenessProbe                                                               | `10`                |
+| `rspamd.livenessProbe.successThreshold`        | Success threshold for livenessProbe                                                            | `1`                 |
+| `rspamd.livenessProbe.timeoutSeconds`          | Timeout seconds for livenessProbe                                                              | `1`                 |
+| `rspamd.readinessProbe.enabled`                | Enable readinessProbe                                                                          | `true`              |
+| `rspamd.readinessProbe.initialDelaySeconds`    | Initial delay seconds for readinessProbe                                                       | `10`                |
+| `rspamd.readinessProbe.periodSeconds`          | Period seconds for readinessProbe                                                              | `10`                |
+| `rspamd.readinessProbe.timeoutSeconds`         | Timeout seconds for readinessProbe                                                             | `1`                 |
+| `rspamd.readinessProbe.failureThreshold`       | Failure threshold for readinessProbe                                                           | `3`                 |
+| `rspamd.readinessProbe.successThreshold`       | Success threshold for readinessProbe                                                           | `1`                 |
+| `rspamd.startupProbe.enabled`                  | Enable startupProbe                                                                            | `true`              |
+| `rspamd.startupProbe.initialDelaySeconds`      | Initial delay seconds for startupProbe                                                         | `10`                |
+| `rspamd.startupProbe.periodSeconds`            | Period seconds for startupProbe                                                                | `10`                |
+| `rspamd.startupProbe.timeoutSeconds`           | Timeout seconds for startupProbe                                                               | `5`                 |
+| `rspamd.startupProbe.failureThreshold`         | Failure threshold for startupProbe                                                             | `90`                |
+| `rspamd.startupProbe.successThreshold`         | Success threshold for startupProbe                                                             | `1`                 |
+| `rspamd.podLabels`                             | Add extra labels to pod                                                                        | `{}`                |
+| `rspamd.podAnnotations`                        | Add extra annotations to the pod                                                               | `{}`                |
+| `rspamd.nodeSelector`                          | Node labels selector for pod assignment                                                        | `{}`                |
+| `rspamd.initContainers`                        | Add additional init containers to the pod                                                      | `[]`                |
+| `rspamd.priorityClassName`                     | Pods' priorityClassName                                                                        | `""`                |
+| `rspamd.podSecurityContext.enabled`            | Enabled pods' Security Context                                                                 | `false`             |
+| `rspamd.podSecurityContext.fsGroup`            | Set pods' Security Context fsGroup                                                             | `1001`              |
+| `rspamd.containerSecurityContext.enabled`      | Enabled containers' Security Context                                                           | `false`             |
+| `rspamd.containerSecurityContext.runAsUser`    | Set containers' Security Context runAsUser                                                     | `1001`              |
+| `rspamd.containerSecurityContext.runAsNonRoot` | Set container's Security Context runAsNonRoot                                                  | `false`             |
+| `rspamd.terminationGracePeriodSeconds`         | In seconds, time given to the pod to terminate gracefully                                      | `2`                 |
+| `rspamd.dnsPolicy`                             | DNS Policy of the rspamd pod (`Default`, `ClusterFirst`, `ClusterFirstWithHostNet` and `None`) | `""`                |
+| `rspamd.dnsConfig`                             | DNS settings for the rspamd pod                                                                | `{}`                |
+| `rspamd.affinity`                              | Affinity for rspamd pod assignment                                                             | `{}`                |
+| `rspamd.tolerations`                           | Tolerations for pod assignment                                                                 | `[]`                |
+| `rspamd.revisionHistoryLimit`                  | Configure the revisionHistoryLimit of the deployment                                           | `3`                 |
+| `rspamd.hostAliases`                           | Pod pod host aliases                                                                           | `[]`                |
+| `rspamd.schedulerName`                         | Name of the k8s scheduler (other than default)                                                 | `""`                |
+| `rspamd.service.annotations`                   | Rspamd service annotations                                                                     | `{}`                |
+| `rspamd.serviceMonitor.enabled`                | If true, a serviceMonitor will be created for Rspamd                                           | `false`             |
+| `rspamd.serviceMonitor.annotations`            | Rspamd serviceMonitor annotations                                                              | `{}`                |
+| `rspamd.serviceMonitor.interval`               | Rspamd serviceMonitor scrape interval                                                          | `""`                |
+| `rspamd.serviceMonitor.metricRelabelings`      | MetricRelabelConfigs to apply to samples after scraping, but before ingestion.                 | `[]`                |
+| `rspamd.serviceMonitor.relabelings`            | RelabelConfigs to apply to samples before scraping                                             | `[]`                |
+| `rspamd.topologySpreadConstraints`             | Topology Spread Constraints for pod assignment                                                 | `[]`                |
+| `rspamd.updateStrategy.type`                   | Can be set to RollingUpdate or OnDelete                                                        | `RollingUpdate`     |
+| `rspamd.extraEnvVars`                          | Extra environment variable to pass to the running container                                    | `[]`                |
+| `rspamd.extraEnvVarsCM`                        | Name of existing ConfigMap containing extra environment variables to mount in the pod          | `""`                |
+| `rspamd.extraEnvVarsSecret`                    | Name of existing Secret containing extra environment variables to mount in the pod             | `""`                |
+| `rspamd.extraVolumeMounts`                     | Optionally specify extra list of additional volumeMounts for the pod                           | `[]`                |
+| `rspamd.extraVolumes`                          | Optionally specify extra list of additional volumes for the pod(s)                             | `[]`                |
+| `rspamd.extraContainers`                       | Add additional containers to the pod                                                           | `[]`                |
 
 ### clamav parameters
 
@@ -754,69 +754,69 @@ helm uninstall mailu --namespace=mailu-mailserver
 
 ### webmail parameters
 
-| Name                                            | Description                                                                           | Value                                                                             |
-| ----------------------------------------------- | ------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| `webmail.enabled`                               | Enable deployment of webmail                                                          | `true`                                                                            |
-| `webmail.uri`                                   | URI to access webmail                                                                 | `/webmail`                                                                        |
-| `webmail.type`                                  | Type of webmail to deploy (`roundcube` or `snappymail`)                               | `roundcube`                                                                       |
-| `webmail.roundcubePlugins`                      | List of Roundcube plugins to enable                                                   | `["archive","zipdownload","markasjunk","managesieve","enigma","carddav","mailu"]` |
-| `webmail.logLevel`                              | Override default log level                                                            | `""`                                                                              |
-| `webmail.image.repository`                      | Pod image repository                                                                  | `mailu/webmail`                                                                   |
-| `webmail.image.tag`                             | Pod image tag (defaults to `mailuVersion` if set, otherwise `Chart.AppVersion`)       | `""`                                                                              |
-| `webmail.image.pullPolicy`                      | Pod image pull policy                                                                 | `IfNotPresent`                                                                    |
-| `webmail.persistence.size`                      | Pod pvc size                                                                          | `20Gi`                                                                            |
-| `webmail.persistence.storageClass`              | Pod pvc storage class                                                                 | `""`                                                                              |
-| `webmail.persistence.accessModes`               | Pod pvc access modes                                                                  | `["ReadWriteOnce"]`                                                               |
-| `webmail.persistence.claimNameOverride`         | Pod pvc name override                                                                 | `""`                                                                              |
-| `webmail.persistence.annotations`               | Pod pvc annotations                                                                   | `{}`                                                                              |
-| `webmail.persistence.existingClaim`             | Pod pvc existing claim name                                                           | `""`                                                                              |
-| `webmail.resources.limits`                      | The resources limits for the container                                                | `{}`                                                                              |
-| `webmail.resources.requests`                    | The requested resources for the container                                             | `{}`                                                                              |
-| `webmail.livenessProbe.enabled`                 | Enable livenessProbe                                                                  | `true`                                                                            |
-| `webmail.livenessProbe.failureThreshold`        | Failure threshold for livenessProbe                                                   | `3`                                                                               |
-| `webmail.livenessProbe.initialDelaySeconds`     | Initial delay seconds for livenessProbe                                               | `10`                                                                              |
-| `webmail.livenessProbe.periodSeconds`           | Period seconds for livenessProbe                                                      | `10`                                                                              |
-| `webmail.livenessProbe.successThreshold`        | Success threshold for livenessProbe                                                   | `1`                                                                               |
-| `webmail.livenessProbe.timeoutSeconds`          | Timeout seconds for livenessProbe                                                     | `1`                                                                               |
-| `webmail.readinessProbe.enabled`                | Enable readinessProbe                                                                 | `true`                                                                            |
-| `webmail.readinessProbe.initialDelaySeconds`    | Initial delay seconds for readinessProbe                                              | `10`                                                                              |
-| `webmail.readinessProbe.periodSeconds`          | Period seconds for readinessProbe                                                     | `10`                                                                              |
-| `webmail.readinessProbe.timeoutSeconds`         | Timeout seconds for readinessProbe                                                    | `1`                                                                               |
-| `webmail.readinessProbe.failureThreshold`       | Failure threshold for readinessProbe                                                  | `3`                                                                               |
-| `webmail.readinessProbe.successThreshold`       | Success threshold for readinessProbe                                                  | `1`                                                                               |
-| `webmail.startupProbe.enabled`                  | Enable startupProbe                                                                   | `false`                                                                           |
-| `webmail.startupProbe.initialDelaySeconds`      | Initial delay seconds for startupProbe                                                | `10`                                                                              |
-| `webmail.startupProbe.periodSeconds`            | Period seconds for startupProbe                                                       | `10`                                                                              |
-| `webmail.startupProbe.timeoutSeconds`           | Timeout seconds for startupProbe                                                      | `1`                                                                               |
-| `webmail.startupProbe.failureThreshold`         | Failure threshold for startupProbe                                                    | `3`                                                                               |
-| `webmail.startupProbe.successThreshold`         | Success threshold for startupProbe                                                    | `1`                                                                               |
-| `webmail.podLabels`                             | Add extra labels to pod                                                               | `{}`                                                                              |
-| `webmail.podAnnotations`                        | Add extra annotations to the pod                                                      | `{}`                                                                              |
-| `webmail.nodeSelector`                          | Node labels selector for pod assignment                                               | `{}`                                                                              |
-| `webmail.initContainers`                        | Add additional init containers to the pod                                             | `[]`                                                                              |
-| `webmail.priorityClassName`                     | Pods' priorityClassName                                                               | `""`                                                                              |
-| `webmail.podSecurityContext.enabled`            | Enabled pods' Security Context                                                        | `false`                                                                           |
-| `webmail.podSecurityContext.fsGroup`            | Set pods' Security Context fsGroup                                                    | `1001`                                                                            |
-| `webmail.containerSecurityContext.enabled`      | Enabled containers' Security Context                                                  | `false`                                                                           |
-| `webmail.containerSecurityContext.runAsUser`    | Set containers' Security Context runAsUser                                            | `1001`                                                                            |
-| `webmail.containerSecurityContext.runAsNonRoot` | Set container's Security Context runAsNonRoot                                         | `false`                                                                           |
-| `webmail.terminationGracePeriodSeconds`         | In seconds, time given to the pod to terminate gracefully                             | `2`                                                                               |
-| `webmail.dnsPolicy`                             | DNS Policy of the webmail pod (`Default`, `ClusterFirst`, `ClusterFirstWithHostNet` and `None`)                                                                           |
-| `webmail.dnsConfig`                             | DNS settings for the webmail pod                                                      | `{}`                                                                              |
-| `webmail.affinity`                              | Affinity for webmail pod assignment                                                   | `{}`                                                                              |
-| `webmail.tolerations`                           | Tolerations for pod assignment                                                        | `[]`                                                                              |
-| `webmail.revisionHistoryLimit`                  | Configure the revisionHistoryLimit of the deployment                                  | `3`                                                                               |
-| `webmail.hostAliases`                           | Pod pod host aliases                                                                  | `[]`                                                                              |
-| `webmail.schedulerName`                         | Name of the k8s scheduler (other than default)                                        | `""`                                                                              |
-| `webmail.service.annotations`                   | Admin service annotations                                                             | `{}`                                                                              |
-| `webmail.topologySpreadConstraints`             | Topology Spread Constraints for pod assignment                                        | `[]`                                                                              |
-| `webmail.updateStrategy.type`                   | Can be set to RollingUpdate or OnDelete                                               | `RollingUpdate`                                                                   |
-| `webmail.extraEnvVars`                          | Extra environment variable to pass to the running container                           | `[]`                                                                              |
-| `webmail.extraEnvVarsCM`                        | Name of existing ConfigMap containing extra environment variables to mount in the pod | `""`                                                                              |
-| `webmail.extraEnvVarsSecret`                    | Name of existing Secret containing extra environment variables to mount in the pod    | `""`                                                                              |
-| `webmail.extraVolumeMounts`                     | Optionally specify extra list of additional volumeMounts for the pod                  | `[]`                                                                              |
-| `webmail.extraVolumes`                          | Optionally specify extra list of additional volumes for the pod(s)                    | `[]`                                                                              |
-| `webmail.extraContainers`                       | Add additional containers to the pod                                                  | `[]`                                                                              |
+| Name                                            | Description                                                                                     | Value                                                                             |
+| ----------------------------------------------- | ----------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| `webmail.enabled`                               | Enable deployment of webmail                                                                    | `true`                                                                            |
+| `webmail.uri`                                   | URI to access webmail                                                                           | `/webmail`                                                                        |
+| `webmail.type`                                  | Type of webmail to deploy (`roundcube` or `snappymail`)                                         | `roundcube`                                                                       |
+| `webmail.roundcubePlugins`                      | List of Roundcube plugins to enable                                                             | `["archive","zipdownload","markasjunk","managesieve","enigma","carddav","mailu"]` |
+| `webmail.logLevel`                              | Override default log level                                                                      | `""`                                                                              |
+| `webmail.image.repository`                      | Pod image repository                                                                            | `mailu/webmail`                                                                   |
+| `webmail.image.tag`                             | Pod image tag (defaults to `mailuVersion` if set, otherwise `Chart.AppVersion`)                 | `""`                                                                              |
+| `webmail.image.pullPolicy`                      | Pod image pull policy                                                                           | `IfNotPresent`                                                                    |
+| `webmail.persistence.size`                      | Pod pvc size                                                                                    | `20Gi`                                                                            |
+| `webmail.persistence.storageClass`              | Pod pvc storage class                                                                           | `""`                                                                              |
+| `webmail.persistence.accessModes`               | Pod pvc access modes                                                                            | `["ReadWriteOnce"]`                                                               |
+| `webmail.persistence.claimNameOverride`         | Pod pvc name override                                                                           | `""`                                                                              |
+| `webmail.persistence.annotations`               | Pod pvc annotations                                                                             | `{}`                                                                              |
+| `webmail.persistence.existingClaim`             | Pod pvc existing claim name                                                                     | `""`                                                                              |
+| `webmail.resources.limits`                      | The resources limits for the container                                                          | `{}`                                                                              |
+| `webmail.resources.requests`                    | The requested resources for the container                                                       | `{}`                                                                              |
+| `webmail.livenessProbe.enabled`                 | Enable livenessProbe                                                                            | `true`                                                                            |
+| `webmail.livenessProbe.failureThreshold`        | Failure threshold for livenessProbe                                                             | `3`                                                                               |
+| `webmail.livenessProbe.initialDelaySeconds`     | Initial delay seconds for livenessProbe                                                         | `10`                                                                              |
+| `webmail.livenessProbe.periodSeconds`           | Period seconds for livenessProbe                                                                | `10`                                                                              |
+| `webmail.livenessProbe.successThreshold`        | Success threshold for livenessProbe                                                             | `1`                                                                               |
+| `webmail.livenessProbe.timeoutSeconds`          | Timeout seconds for livenessProbe                                                               | `1`                                                                               |
+| `webmail.readinessProbe.enabled`                | Enable readinessProbe                                                                           | `true`                                                                            |
+| `webmail.readinessProbe.initialDelaySeconds`    | Initial delay seconds for readinessProbe                                                        | `10`                                                                              |
+| `webmail.readinessProbe.periodSeconds`          | Period seconds for readinessProbe                                                               | `10`                                                                              |
+| `webmail.readinessProbe.timeoutSeconds`         | Timeout seconds for readinessProbe                                                              | `1`                                                                               |
+| `webmail.readinessProbe.failureThreshold`       | Failure threshold for readinessProbe                                                            | `3`                                                                               |
+| `webmail.readinessProbe.successThreshold`       | Success threshold for readinessProbe                                                            | `1`                                                                               |
+| `webmail.startupProbe.enabled`                  | Enable startupProbe                                                                             | `false`                                                                           |
+| `webmail.startupProbe.initialDelaySeconds`      | Initial delay seconds for startupProbe                                                          | `10`                                                                              |
+| `webmail.startupProbe.periodSeconds`            | Period seconds for startupProbe                                                                 | `10`                                                                              |
+| `webmail.startupProbe.timeoutSeconds`           | Timeout seconds for startupProbe                                                                | `1`                                                                               |
+| `webmail.startupProbe.failureThreshold`         | Failure threshold for startupProbe                                                              | `3`                                                                               |
+| `webmail.startupProbe.successThreshold`         | Success threshold for startupProbe                                                              | `1`                                                                               |
+| `webmail.podLabels`                             | Add extra labels to pod                                                                         | `{}`                                                                              |
+| `webmail.podAnnotations`                        | Add extra annotations to the pod                                                                | `{}`                                                                              |
+| `webmail.nodeSelector`                          | Node labels selector for pod assignment                                                         | `{}`                                                                              |
+| `webmail.initContainers`                        | Add additional init containers to the pod                                                       | `[]`                                                                              |
+| `webmail.priorityClassName`                     | Pods' priorityClassName                                                                         | `""`                                                                              |
+| `webmail.podSecurityContext.enabled`            | Enabled pods' Security Context                                                                  | `false`                                                                           |
+| `webmail.podSecurityContext.fsGroup`            | Set pods' Security Context fsGroup                                                              | `1001`                                                                            |
+| `webmail.containerSecurityContext.enabled`      | Enabled containers' Security Context                                                            | `false`                                                                           |
+| `webmail.containerSecurityContext.runAsUser`    | Set containers' Security Context runAsUser                                                      | `1001`                                                                            |
+| `webmail.containerSecurityContext.runAsNonRoot` | Set container's Security Context runAsNonRoot                                                   | `false`                                                                           |
+| `webmail.terminationGracePeriodSeconds`         | In seconds, time given to the pod to terminate gracefully                                       | `2`                                                                               |
+| `webmail.dnsPolicy`                             | DNS Policy of the webmail pod (`Default`, `ClusterFirst`, `ClusterFirstWithHostNet` and `None`) | `""`                                                                              |
+| `webmail.dnsConfig`                             | DNS settings for the webmail pod                                                                | `{}`                                                                              |
+| `webmail.affinity`                              | Affinity for webmail pod assignment                                                             | `{}`                                                                              |
+| `webmail.tolerations`                           | Tolerations for pod assignment                                                                  | `[]`                                                                              |
+| `webmail.revisionHistoryLimit`                  | Configure the revisionHistoryLimit of the deployment                                            | `3`                                                                               |
+| `webmail.hostAliases`                           | Pod pod host aliases                                                                            | `[]`                                                                              |
+| `webmail.schedulerName`                         | Name of the k8s scheduler (other than default)                                                  | `""`                                                                              |
+| `webmail.service.annotations`                   | Admin service annotations                                                                       | `{}`                                                                              |
+| `webmail.topologySpreadConstraints`             | Topology Spread Constraints for pod assignment                                                  | `[]`                                                                              |
+| `webmail.updateStrategy.type`                   | Can be set to RollingUpdate or OnDelete                                                         | `RollingUpdate`                                                                   |
+| `webmail.extraEnvVars`                          | Extra environment variable to pass to the running container                                     | `[]`                                                                              |
+| `webmail.extraEnvVarsCM`                        | Name of existing ConfigMap containing extra environment variables to mount in the pod           | `""`                                                                              |
+| `webmail.extraEnvVarsSecret`                    | Name of existing Secret containing extra environment variables to mount in the pod              | `""`                                                                              |
+| `webmail.extraVolumeMounts`                     | Optionally specify extra list of additional volumeMounts for the pod                            | `[]`                                                                              |
+| `webmail.extraVolumes`                          | Optionally specify extra list of additional volumes for the pod(s)                              | `[]`                                                                              |
+| `webmail.extraContainers`                       | Add additional containers to the pod                                                            | `[]`                                                                              |
 
 ### webdav parameters
 
