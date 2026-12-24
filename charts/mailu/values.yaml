@@ -1423,9 +1423,10 @@ postfix:
   topologySpreadConstraints: []
 
   ## Strategy to use to update Pods
-  ## @param postfix.updateStrategy.type Can be set to RollingUpdate or OnDelete
+  ## With RollingUpdate, two Postfix instances can work on the same mail queue during an update
+  ## @param postfix.updateStrategy.type Can be set to Recreate or RollingUpdate (not recommended)
   updateStrategy:
-    type: RollingUpdate
+    type: Recreate
 
   ## @param postfix.extraEnvVars Extra environment variable to pass to the running container
   ## For example:

@@ -28,3 +28,6 @@ spec:
     - name: smtp-auth
       port: 10025
       protocol: TCP
+    - name: smtp-reinject
+      port: 10026
+      protocol: TCP

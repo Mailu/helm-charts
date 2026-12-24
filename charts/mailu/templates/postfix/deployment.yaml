@@ -80,6 +80,9 @@ spec:
             - mountPath: /queue
               name: data
               subPath: mailqueue
+            # PID and lock files belong to this pod, not to the persistent queue
+            - mountPath: /queue/pid
+              name: pid
             {{- if .Values.postfix.overrides }}
             - name: overrides
               mountPath: /overrides
@@ -118,6 +121,9 @@ spec:
             - name: smtp-auth
               containerPort: 10025
               protocol: TCP
+            - name: smtp-reinject
+              containerPort: 10026
+              protocol: TCP
           {{- if .Values.postfix.resources }}
           resources: {{- toYaml .Values.postfix.resources | nindent 12 }}
           {{- end }}
@@ -152,6 +158,9 @@ spec:
         - name: data
           persistentVolumeClaim:
             claimName: {{ include "mailu.postfix.claimName" . }}
+        - name: pid
+          emptyDir:
+            medium: Memory
         {{- if .Values.postfix.overrides }}
         - name: overrides
           configMap:
