@@ -17,9 +17,13 @@ Chart 3.0 runs the Mailu release that follows 2024.06. It does not work with Mai
 2. Convert your Dovecot overrides to Dovecot 2.4, see [Dovecot overrides](#dovecot-overrides).
 3. If you set `dovecot.updateStrategy`, `postfix.updateStrategy` or `admin.updateStrategy`, remove it or set only
    `type: Recreate`. Kubernetes rejects `rollingUpdate` settings together with `Recreate`.
-4. Check the startup time allowed for Dovecot, see [Mailbox migration](#mailbox-migration).
-5. Stop Mailu by scaling its deployments to 0, so that nothing changes during the backup.
-6. Back up the database and all volumes: admin (with the DKIM keys), dovecot, postfix, rspamd, and webmail and webdav if you
+4. Remove `dovecot.startupProbe`, `admin.startupProbe` and `webdav.startupProbe` from your values, or set them at least as high
+   as the new defaults, with `enabled: true`. This matters most if your file is a full copy of the 2.x `values.yaml`: it still
+   has `enabled: false` and `failureThreshold: 3`, and Kubernetes would then interrupt the migration again and again. We
+   recommend to keep only your own changes in your values file, not a full copy, so that you get the new defaults.
+5. Check the startup time allowed for Dovecot, see [Mailbox migration](#mailbox-migration).
+6. Stop Mailu by scaling its deployments to 0, so that nothing changes during the backup.
+7. Back up the database and all volumes: admin (with the DKIM keys), dovecot, postfix, rspamd, and webmail and webdav if you
    use them. Check that you can restore the backup.
 
 Then upgrade. Do not use `helm upgrade --atomic` (`--rollback-on-failure` in Helm 4): a rollback in the middle of the
@@ -41,7 +45,8 @@ not available until this is done. The duration depends on the number and size of
 - After Dovecot has started, indexes are rebuilt in the background. Mail works during this time, but searches can be
   slow or incomplete and the load is higher.
 
-`admin.startupProbe` is now enabled too and allows 10 minutes for the database migration.
+`admin.startupProbe` is now enabled too and allows 10 minutes for the database migration. `webdav.startupProbe`
+also allows 10 minutes, because the image sets the owner of all stored files before the service starts.
 
 Dovecot, Postfix and admin now use the `Recreate` update strategy, so that two versions never work on the same data. Each update
 of these pods therefore causes a short interruption.
@@ -106,9 +111,22 @@ each mail client, and then to set `authRequireTokens` to `true`. Signing in to t
 
 ### Quarantine storage
 
-Rejected messages are now kept for 90 days in `/data/quarantine` on the admin volume. Make sure that `admin.persistence.size`
-leaves room for them: a message can be as large as `limits.messageSizeLimitInMegabytes`. Change the number of days with
+Rejected messages are now kept for 90 days in `/data/quarantine` of the admin pod. Make sure that the volume has room for
+them: a message can be as large as `limits.messageSizeLimitInMegabytes`. Change the number of days with
 `admin.quarantineRetentionDays`.
+
+The value that sets the size of this volume depends on `persistence.single_pvc`:
+
+- `true` (default): all components share one volume, its size is `persistence.size`.
+- `false`: the admin pod has its own volume, its size is `admin.persistence.size`.
+
+### Internal port for released messages
+
+When an administrator releases a message from the quarantine, the admin pod sends it to Postfix on the new port 10026. This port
+is only on the internal Service. It skips the spam filter and accepts mail from every pod with an address inside `subnet`.
+
+Set `networkPolicy.enabled` to `true` to limit access to the pods of this release. This needs a network plugin that enforces
+network policies.
 
 ### Initial account
 

@@ -964,7 +964,8 @@ admin:
   ## @param admin.logLevel Override default log level
   logLevel: ""
 
-  ## Rejected messages are kept on the admin volume (`/data/quarantine`); see `admin.persistence.size`
+  ## Rejected messages are kept in `/data/quarantine` of the admin pod. The size of that volume is `persistence.size`
+  ## with `persistence.single_pvc: true` (default), and `admin.persistence.size` otherwise.
   ## @param admin.quarantineRetentionDays Number of days rejected messages are kept in the quarantine
   quarantineRetentionDays: 90
 
