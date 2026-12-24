@@ -1047,6 +1047,8 @@ admin:
 
   ## Startup probe values
   ## ref: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#container-probes
+  ## Mailu migrates the database and the stored files before the admin service answers. Liveness does not count until
+  ## this probe succeeds. The time allowed is failureThreshold x periodSeconds: 60 x 10 s = 600 s (10 minutes).
   ## @param admin.startupProbe.enabled Enable startupProbe
   ## @param admin.startupProbe.initialDelaySeconds Initial delay seconds for startupProbe
   ## @param admin.startupProbe.periodSeconds Period seconds for startupProbe
@@ -1054,8 +1056,8 @@ admin:
   ## @param admin.startupProbe.failureThreshold Failure threshold for startupProbe
   ## @param admin.startupProbe.successThreshold Success threshold for startupProbe
   startupProbe:
-    enabled: false
-    failureThreshold: 3
+    enabled: true
+    failureThreshold: 60
     initialDelaySeconds: 10
     periodSeconds: 10
     successThreshold: 1
@@ -1144,9 +1146,10 @@ admin:
   topologySpreadConstraints: []
 
   ## Strategy to use to update Pods
-  ## @param admin.updateStrategy.type Can be set to RollingUpdate or OnDelete
+  ## With RollingUpdate, the old pod keeps using the database and the data volume while the new one migrates them
+  ## @param admin.updateStrategy.type Can be set to Recreate or RollingUpdate (not recommended)
   updateStrategy:
-    type: RollingUpdate
+    type: Recreate
 
   ## @param admin.extraEnvVars Extra environment variable to pass to the running container
   ## For example:
