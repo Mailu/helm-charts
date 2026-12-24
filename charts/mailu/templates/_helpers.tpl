@@ -47,6 +47,16 @@ Mailu version. If Values.mailuVersion is not set, using Chart.AppVersion
 {{- end -}}
 
 {{/*
+Returns "true" if the given value is set, nothing otherwise.
+Unlike with `if` and `with`, `false` and `0` count as set; only null and "" do not.
+*/}}
+{{- define "mailu.isSet" -}}
+{{- if not (or (kindIs "invalid" .) (eq (toString .) "")) -}}
+    {{- print "true" -}}
+{{- end -}}
+{{- end -}}
+
+{{/*
 Get the cluster domain name or default to cluster.local
 */}}
 {{- define "mailu.clusterDomain" -}}

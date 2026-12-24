@@ -107,17 +107,17 @@ spec:
           {{- if .Values.clamav.startupProbe.enabled }}
           startupProbe: {{- include "mailu.tplvalues.render" (dict "value" (omit .Values.clamav.startupProbe "enabled") "context" $) | nindent 12 }}
             exec:
-              command: ["echo", "PING", "|", "nc", "localhost", "3310", "|", "grep", "PONG"]
+              command: ["/usr/local/bin/clamdcheck.sh"]
           {{- end }}
           {{- if .Values.clamav.livenessProbe.enabled }}
           livenessProbe: {{- include "mailu.tplvalues.render" (dict "value" (omit .Values.clamav.livenessProbe "enabled") "context" $) | nindent 12 }}
             exec:
-              command: ["echo", "PING", "|", "nc", "localhost", "3310", "|", "grep", "PONG"]
+              command: ["/usr/local/bin/clamdcheck.sh"]
           {{- end }}
           {{- if .Values.clamav.readinessProbe.enabled }}
           readinessProbe: {{- include "mailu.tplvalues.render" (dict "value" (omit .Values.clamav.readinessProbe "enabled") "context" $) | nindent 12 }}
             exec:
-              command: ["echo", "PING", "|", "nc", "localhost", "3310", "|", "grep", "PONG"]
+              command: ["/usr/local/bin/clamdcheck.sh"]
           {{- end }}
       {{- if .Values.clamav.extraContainers }}
         {{- toYaml .Values.clamav.extraContainers | nindent 8 }}
