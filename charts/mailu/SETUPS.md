@@ -59,12 +59,18 @@ flowchart TD
     end
 ```
 
+Some traffic between the pods is not obvious from the diagram:
+
+- Mail sent by users goes from `front` to Dovecot (2587), which passes it to Postfix.
+- Webmail reaches WebDAV through `front` on port 8081. This port only exists inside the cluster and must not be published.
+
 ### Using HostPort (default)
 
 - Enabled by default through `front.hostPort.enabled=true`
-- Ingress for Webmail (80, 443)
+- Ingress for the web interfaces (80, 443); their paths are fixed: `/admin`, `/webmail` and `/api`
 - Host ports (25, 110, 143, 465, 587, 993, 995)
   - binding ports on the current node (host) directly to the front pod
+  - ManageSieve (4190) is only available through the external service
 
 ### Using NodePort
 
@@ -78,7 +84,7 @@ front:
   externalService:
     enabled: true
     type: NodePort
-    nodePort:
+    nodePorts:
       # optionally define specific ports
       imaps: 30995
 ```

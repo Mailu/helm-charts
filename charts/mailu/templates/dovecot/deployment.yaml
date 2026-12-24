@@ -78,6 +78,9 @@ spec:
             - name: data
               subPath: dovecotmail
               mountPath: /mail
+            # Must be a mount of its own: Dovecot refuses to start otherwise, and loads libraries from it
+            - name: runtime
+              mountPath: /mail/usr
             {{- if .Values.dovecot.overrides }}
             - name: overrides
               mountPath: /overrides
@@ -119,6 +122,9 @@ spec:
             - name: sieve
               containerPort: 4190
               protocol: TCP
+            - name: submission
+              containerPort: 2587
+              protocol: TCP
             {{- if .Values.dovecot.serviceMonitor.enabled }}
             - name: dovecot-metrics
               containerPort: 9900
@@ -127,6 +133,8 @@ spec:
           {{- if .Values.dovecot.resources }}
           resources: {{- toYaml .Values.dovecot.resources | nindent 12 }}
           {{- end }}
+          {{- /* The probes check Dovecot itself. Do not use the image's supervisor-healthcheck here: it also fails
+          while indexes are rebuilt in the background, although Dovecot already serves mail. */}}
           {{- if .Values.dovecot.startupProbe.enabled }}
           startupProbe: {{- include "mailu.tplvalues.render" (dict "value" (omit .Values.dovecot.startupProbe "enabled") "context" $) | nindent 12 }}
             exec:
@@ -158,6 +166,10 @@ spec:
         - name: data
           persistentVolumeClaim:
             claimName: {{ include "mailu.dovecot.claimName" . }}
+        - name: runtime
+          emptyDir:
+            medium: Memory
+            sizeLimit: 128Mi
         {{- if .Values.dovecot.overrides }}
         - name: overrides
           configMap:

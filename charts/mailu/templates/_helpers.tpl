@@ -176,6 +176,8 @@ Please read the upgrade guide at XXX.
 {{- $messages := append $messages (include "mailu.validateValues.deprecated" .) -}}
 {{- $messages := append $messages (include "mailu.validateValues.domain" .) -}}
 {{- $messages := append $messages (include "mailu.validateValues.tika" .) -}}
+{{- $messages := append $messages (include "mailu.validateValues.fixedPaths" .) -}}
+{{- $messages := append $messages (include "mailu.validateValues.webmailType" .) -}}
 {{- $messages := without $messages "" -}}
 {{- $message := join "\n" $messages -}}
 {{- if $message -}}
@@ -205,6 +207,43 @@ mailu: tika
     Tika is enabled but no languages are set (tika.enabled = true, tika.languages = [])
     You need to set at least one language for Tika in tika.languages
 {{- end -}}
+{{- end -}}
+{{- end -}}
+
+{{/* Validate values - the web paths are fixed in Mailu, so the values that changed them were removed (upgrade to v3.0.0).
+Values left at the old default are accepted. */}}
+{{- define "mailu.validateValues.fixedPaths" -}}
+{{- $changed := list -}}
+{{- with .Values.admin.uri -}}
+    {{- if ne (toString .) "/admin" -}}
+    {{- $changed = append $changed (printf "`admin.uri` is set to %q, but the path is always `/admin`" (toString .)) -}}
+    {{- end -}}
+{{- end -}}
+{{- with .Values.webmail.uri -}}
+    {{- if ne (toString .) "/webmail" -}}
+    {{- $changed = append $changed (printf "`webmail.uri` is set to %q, but the path is always `/webmail`" (toString .)) -}}
+    {{- end -}}
+{{- end -}}
+{{- with .Values.api.webPath -}}
+    {{- if ne (toString .) "/api" -}}
+    {{- $changed = append $changed (printf "`api.webPath` is set to %q, but the path is always `/api`" (toString .)) -}}
+    {{- end -}}
+{{- end -}}
+{{- if $changed -}}
+mailu: fixed web paths
+    Mailu no longer supports custom web paths. Remove these values:
+    {{- range $changed -}}
+    {{- printf "\n    - %s" . -}}
+    {{- end }}
+    See "Upgrading to 3.0" in MIGRATION_GUIDE.md.
+{{- end -}}
+{{- end -}}
+
+{{/* Validate values - Mailu silently ignores an unknown webmail, and enables all of them if none is given */}}
+{{- define "mailu.validateValues.webmailType" -}}
+{{- if and .Values.webmail.enabled (not (has .Values.webmail.type (list "roundcube" "snappymail"))) -}}
+mailu: webmail.type
+    webmail.type must be `roundcube` or `snappymail`. To disable webmail, set webmail.enabled to false.
 {{- end -}}
 {{- end -}}
 

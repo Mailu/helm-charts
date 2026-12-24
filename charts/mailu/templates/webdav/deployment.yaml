@@ -107,25 +107,19 @@ spec:
           startupProbe: {{- include "mailu.tplvalues.render" (dict "value" (omit .Values.webdav.startupProbe "enabled") "context" $) | nindent 12 }}
             exec:
               command:
-                - sh
-                - -c
-                - 'ps ax | grep [/]radicale.conf'
+                - /usr/local/bin/supervisor-healthcheck
           {{- end }}
           {{- if .Values.webdav.livenessProbe.enabled }}
           livenessProbe: {{- include "mailu.tplvalues.render" (dict "value" (omit .Values.webdav.livenessProbe "enabled") "context" $) | nindent 12 }}
             exec:
               command:
-                - sh
-                - -c
-                - 'ps ax | grep [/]radicale.conf'
+                - /usr/local/bin/supervisor-healthcheck
           {{- end }}
           {{- if .Values.webdav.readinessProbe.enabled }}
           readinessProbe: {{- include "mailu.tplvalues.render" (dict "value" (omit .Values.webdav.readinessProbe "enabled") "context" $) | nindent 12 }}
             exec:
               command:
-                - sh
-                - -c
-                - 'ps ax | grep [/]radicale.conf'
+                - /usr/local/bin/supervisor-healthcheck
           {{- end }}
       {{- if .Values.webdav.extraContainers }}
         {{- toYaml .Values.webdav.extraContainers | nindent 8 }}

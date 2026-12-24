@@ -132,6 +132,7 @@ data:
   {{- with .Values.proxyAuth.whitelist }}
   PROXY_AUTH_WHITELIST: {{ . | quote }}
   {{- end }}
+  QUARANTINE_RETENTION_DAYS: {{ .Values.admin.quarantineRetentionDays | quote }}
   RATELIMIT_STORAGE_URL: {{ printf "redis://%s:%s/%s" (include "mailu.redis.serviceFqdn" .) (include "mailu.redis.port" .) (include "mailu.redis.db.rateLimit" .) }}
   {{- with .Values.ingress.realIpFrom }}
   REAL_IP_FROM: {{ . | quote }}
@@ -178,9 +179,6 @@ data:
   TLS_PERMISSIVE: "true"
   {{- with .Values.timezone }}
   TZ: {{ . | quote }}
-  {{- end }}
-  {{- with .Values.admin.uri }}
-  WEB_ADMIN: {{ . | quote }}
   {{- end }}
   {{- with .Values.customization.website }}
   WEBSITE: {{ . | quote }}
@@ -235,21 +233,16 @@ data:
 {{- end }}
 
 {{- if .Values.webmail.enabled }}
-  {{- with .Values.webmail.type }}
-  WEBMAIL: {{ . | quote }}
-  {{- end }}
-  {{- with .Values.webmail.uri }}
-  WEB_WEBMAIL: {{ . | quote }}
-  WEBROOT_REDIRECT: {{ . | quote }}
-  {{- end }}
+  WEBMAIL_AVAILABLE: {{ .Values.webmail.type | quote }}
+  WEBROOT_REDIRECT: /webmail
   WEBMAIL_ADDRESS: {{ include "mailu.webmail.serviceFqdn" . }}
   {{- if .Values.webmail.roundcubePlugins }}
   ROUNDCUBE_PLUGINS: {{ (join "," .Values.webmail.roundcubePlugins) | quote }}
   {{- end }}
 {{- else }}
-  WEBMAIL: none
+  # Must be set: Mailu enables every webmail when it is unset or empty
+  WEBMAIL_AVAILABLE: none
   WEBMAIL_ADDRESS: localhost
-  WEB_WEBMAIL: /
   WEBROOT_REDIRECT: /admin/
 {{- end }}
 
@@ -286,9 +279,6 @@ data:
 
 {{- if .Values.api.enabled }}
   API: "true"
-  {{- with .Values.api.webPath }}
-  WEB_API: {{ . | quote }}
-  {{- end }}
 {{- else }}
   API: "false"
 {{- end }}

@@ -114,25 +114,19 @@ spec:
           startupProbe: {{- include "mailu.tplvalues.render" (dict "value" (omit .Values.fetchmail.startupProbe "enabled") "context" $) | nindent 12 }}
             exec:
               command:
-                - sh
-                - -c
-                - 'ps ax | grep [/]fetchmail.py'
+                - /usr/local/bin/supervisor-healthcheck
           {{- end }}
           {{- if .Values.fetchmail.livenessProbe.enabled }}
           livenessProbe: {{- include "mailu.tplvalues.render" (dict "value" (omit .Values.fetchmail.livenessProbe "enabled") "context" $) | nindent 12 }}
             exec:
               command:
-                - sh
-                - -c
-                - 'ps ax | grep [/]fetchmail.py'
+                - /usr/local/bin/supervisor-healthcheck
           {{- end }}
           {{- if .Values.fetchmail.readinessProbe.enabled }}
           readinessProbe: {{- include "mailu.tplvalues.render" (dict "value" (omit .Values.fetchmail.readinessProbe "enabled") "context" $) | nindent 12 }}
             exec:
               command:
-                - sh
-                - -c
-                - 'ps ax | grep [/]fetchmail.py'
+                - /usr/local/bin/supervisor-healthcheck
           {{- end }}
       {{- if .Values.fetchmail.extraContainers }}
         {{- toYaml .Values.fetchmail.extraContainers | nindent 8 }}
