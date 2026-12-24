@@ -11,21 +11,25 @@ metadata:
   annotations: {{- include "mailu.tplvalues.render" ( dict "value" .Values.commonAnnotations "context" $ ) | nindent 4 }}
   {{- end }}
 data:
+  {{- /*
+  `with` drops `false` and `0`. Use `mailu.isSet` where these are meaningful, but only if Mailu parses the
+  string "false": some of its templates read the raw environment, where "false" is truthy.
+  */}}
   ADMIN: {{ .Values.admin.enabled | quote }}
   {{- with .Values.rspamd.antivirusAction }}
   ANTIVIRUS_ACTION: {{ . | quote }}
   {{- end }}
-  {{- with .Values.limits.authRatelimit.exemptionLength }}
-  AUTH_RATELIMIT_EXEMPTION_LENGTH: {{ . | quote }}
+  {{- if include "mailu.isSet" .Values.limits.authRatelimit.exemptionLength }}
+  AUTH_RATELIMIT_EXEMPTION_LENGTH: {{ .Values.limits.authRatelimit.exemptionLength | quote }}
   {{- end }}
   {{- with .Values.limits.authRatelimit.exemption }}
   AUTH_RATELIMIT_EXEMPTION: {{ . | quote }}
   {{- end }}
-  {{- with .Values.limits.authRatelimit.ipv4Mask }}
-  AUTH_RATELIMIT_IP_V4_MASK: {{ . | quote }}
+  {{- if include "mailu.isSet" .Values.limits.authRatelimit.ipv4Mask }}
+  AUTH_RATELIMIT_IP_V4_MASK: {{ .Values.limits.authRatelimit.ipv4Mask | quote }}
   {{- end }}
-  {{- with .Values.limits.authRatelimit.ipv6Mask }}
-  AUTH_RATELIMIT_IP_V6_MASK: {{ . | quote }}
+  {{- if include "mailu.isSet" .Values.limits.authRatelimit.ipv6Mask }}
+  AUTH_RATELIMIT_IP_V6_MASK: {{ .Values.limits.authRatelimit.ipv6Mask | quote }}
   {{- end }}
   {{- with .Values.limits.authRatelimit.ip }}
   AUTH_RATELIMIT_IP: {{ . | quote }}
@@ -33,8 +37,8 @@ data:
   {{- with .Values.limits.authRatelimit.user }}
   AUTH_RATELIMIT_USER: {{ . | quote }}
   {{- end }}
-  {{- with .Values.authRequireTokens }}
-  AUTH_REQUIRE_TOKENS: {{ . | quote }}
+  {{- if include "mailu.isSet" .Values.authRequireTokens }}
+  AUTH_REQUIRE_TOKENS: {{ .Values.authRequireTokens | quote }}
   {{- end }}
   BABEL_DEFAULT_LOCALE: "en"
   BABEL_DEFAULT_TIMEZONE: "UTC"
@@ -42,6 +46,7 @@ data:
   {{- with .Values.dovecot.compressionLevel }}
   COMPRESSION_LEVEL: {{ . | quote }}
   {{- end }}
+  {{- /* Keep `with`: dovecot.conf tests the raw string, so "false" would load the zlib plugin */}}
   {{- with .Values.dovecot.compression }}
   COMPRESSION: {{ . | quote }}
   {{- end }}
@@ -59,8 +64,8 @@ data:
   DEBUG_TB_INTERCEPT_REDIRECTS: "false"
   DEFAULT_QUOTA: "1000000000"
   DEFAULT_SPAM_THRESHOLD: "80"
-  {{- with .Values.tls.deferOnError }}
-  DEFER_ON_TLS_ERROR: {{ . | quote }}
+  {{- if include "mailu.isSet" .Values.tls.deferOnError }}
+  DEFER_ON_TLS_ERROR: {{ .Values.tls.deferOnError | quote }}
   {{- end }}
   DISABLE_STATISTICS: "false"
   DKIM_PATH: "/dkim/{domain}.{selector}.key"
@@ -78,15 +83,15 @@ data:
   {{- end }}
   FETCHMAIL_ENABLED: {{ .Values.fetchmail.enabled | quote }}
   HOSTNAMES: {{ join "," .Values.hostnames }}
-  {{- with .Values.tls.inboundEnforce }}
-  INBOUND_TLS_ENFORCE: {{ . | quote }}
+  {{- if include "mailu.isSet" .Values.tls.inboundEnforce }}
+  INBOUND_TLS_ENFORCE: {{ .Values.tls.inboundEnforce | quote }}
   {{- end }}
   INSTANCE_ID_PATH: "/data/instance"
-  {{- with .Values.ingress.enabled }}
-  KUBERNETES_INGRESS: {{ . | quote }}
+  {{- if include "mailu.isSet" .Values.ingress.enabled }}
+  KUBERNETES_INGRESS: {{ .Values.ingress.enabled | quote }}
   {{- end }}
-  {{- with .Values.letsencryptShortchain }}
-  LETSENCRYPT_SHORTCHAIN: {{ . | quote }}
+  {{- if include "mailu.isSet" .Values.letsencryptShortchain }}
+  LETSENCRYPT_SHORTCHAIN: {{ .Values.letsencryptShortchain | quote }}
   {{- end }}
   {{- with .Values.logLevel }}
   LOG_LEVEL: {{ . | quote }}
@@ -118,8 +123,8 @@ data:
   {{- with .Values.postmaster }}
   POSTMASTER: {{ . | quote }}
   {{- end }}
-  {{- with .Values.proxyAuth.create }}
-  PROXY_AUTH_CREATE: {{ . | quote }}
+  {{- if include "mailu.isSet" .Values.proxyAuth.create }}
+  PROXY_AUTH_CREATE: {{ .Values.proxyAuth.create | quote }}
   {{- end }}
   {{- with .Values.proxyAuth.header }}
   PROXY_AUTH_HEADER: {{ . | quote }}
@@ -149,12 +154,12 @@ data:
   {{- end }}
   ROUNDCUBE_DB_FLAVOR: {{ include "mailu.database.type" . }}
   # SECRET_KEY => via secret
-  {{- with .Values.sessionCookieSecure }}
-  SESSION_COOKIE_SECURE: {{ . | quote }}
+  {{- if include "mailu.isSet" .Values.sessionCookieSecure }}
+  SESSION_COOKIE_SECURE: {{ .Values.sessionCookieSecure | quote }}
   {{- end }}
   # SESSION_KEY_BITS: 128 # TODO: Fix Mailu to parse int when from string
-  {{- with .Values.sessionTimeout }}
-  SESSION_TIMEOUT: {{ . | quote }}
+  {{- if include "mailu.isSet" .Values.sessionTimeout }}
+  SESSION_TIMEOUT: {{ .Values.sessionTimeout | quote }}
   {{- end }}
   {{- with .Values.customization.siteName }}
   SITENAME: {{ . | quote }}
@@ -184,8 +189,8 @@ data:
   {{- with .Values.welcomeMessage.subject }}
   WELCOME_SUBJECT: {{ . | quote }}
   {{- end }}
-  {{- with .Values.welcomeMessage.enabled }}
-  WELCOME: {{ . | quote}}
+  {{- if include "mailu.isSet" .Values.welcomeMessage.enabled }}
+  WELCOME: {{ .Values.welcomeMessage.enabled | quote }}
   {{- end }}
   {{- if .Values.wildcardSenders }}
   WILDCARD_SENDERS: {{ .Values.wildcardSenders | join "," | quote }}

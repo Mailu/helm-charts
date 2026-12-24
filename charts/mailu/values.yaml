@@ -2144,7 +2144,7 @@ clamav:
     initialDelaySeconds: 10
     periodSeconds: 10
     successThreshold: 1
-    timeoutSeconds: 1
+    timeoutSeconds: 5
 
   ## Readiness probe values
   ## ref: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#container-probes
@@ -2160,11 +2160,11 @@ clamav:
     initialDelaySeconds: 10
     periodSeconds: 10
     successThreshold: 1
-    timeoutSeconds: 1
+    timeoutSeconds: 5
 
   ## Startup probe values
   ## ref: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#container-probes
-  ## give it 15 minutes for initial rule compilation
+  ## give it 15 minutes for the initial download and loading of the signatures
   ## @param clamav.startupProbe.enabled Enable startupProbe
   ## @param clamav.startupProbe.initialDelaySeconds Initial delay seconds for startupProbe
   ## @param clamav.startupProbe.periodSeconds Period seconds for startupProbe
@@ -2172,8 +2172,8 @@ clamav:
   ## @param clamav.startupProbe.failureThreshold Failure threshold for startupProbe
   ## @param clamav.startupProbe.successThreshold Success threshold for startupProbe
   startupProbe:
-    enabled: false
-    failureThreshold: 60
+    enabled: true
+    failureThreshold: 90
     initialDelaySeconds: 10
     periodSeconds: 10
     successThreshold: 1
