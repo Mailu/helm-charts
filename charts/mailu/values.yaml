@@ -140,7 +140,7 @@ networkPolicy:
         app.kubernetes.io/name: prometheus-agent
         app.kubernetes.io/instance: kps
 
-## @param mailuVersion Override Mailu version to be deployed (tag of `mailu` images). Defaults to `Chart.AppVersion` - must be master or a version >= 2.0
+## @param mailuVersion Override Mailu version to be deployed (tag of `mailu` images). Defaults to `Chart.AppVersion` - must be master or a version released after 2024.06
 mailuVersion: ""
 
 ## @param logLevel default log level. can be overridden globally or per service
