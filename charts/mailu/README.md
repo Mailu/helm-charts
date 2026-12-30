@@ -507,17 +507,17 @@ helm uninstall mailu --namespace=mailu-mailserver
 | `postfix.livenessProbe.initialDelaySeconds`     | Initial delay seconds for livenessProbe                                                         | `10`                |
 | `postfix.livenessProbe.periodSeconds`           | Period seconds for livenessProbe                                                                | `10`                |
 | `postfix.livenessProbe.successThreshold`        | Success threshold for livenessProbe                                                             | `1`                 |
-| `postfix.livenessProbe.timeoutSeconds`          | Timeout seconds for livenessProbe                                                               | `1`                 |
+| `postfix.livenessProbe.timeoutSeconds`          | Timeout seconds for livenessProbe                                                               | `5`                 |
 | `postfix.readinessProbe.enabled`                | Enable readinessProbe                                                                           | `true`              |
 | `postfix.readinessProbe.initialDelaySeconds`    | Initial delay seconds for readinessProbe                                                        | `10`                |
 | `postfix.readinessProbe.periodSeconds`          | Period seconds for readinessProbe                                                               | `10`                |
-| `postfix.readinessProbe.timeoutSeconds`         | Timeout seconds for readinessProbe                                                              | `1`                 |
+| `postfix.readinessProbe.timeoutSeconds`         | Timeout seconds for readinessProbe                                                              | `5`                 |
 | `postfix.readinessProbe.failureThreshold`       | Failure threshold for readinessProbe                                                            | `3`                 |
 | `postfix.readinessProbe.successThreshold`       | Success threshold for readinessProbe                                                            | `1`                 |
 | `postfix.startupProbe.enabled`                  | Enable startupProbe                                                                             | `true`              |
 | `postfix.startupProbe.initialDelaySeconds`      | Initial delay seconds for startupProbe                                                          | `10`                |
 | `postfix.startupProbe.periodSeconds`            | Period seconds for startupProbe                                                                 | `10`                |
-| `postfix.startupProbe.timeoutSeconds`           | Timeout seconds for startupProbe                                                                | `1`                 |
+| `postfix.startupProbe.timeoutSeconds`           | Timeout seconds for startupProbe                                                                | `5`                 |
 | `postfix.startupProbe.failureThreshold`         | Failure threshold for startupProbe                                                              | `30`                |
 | `postfix.startupProbe.successThreshold`         | Success threshold for startupProbe                                                              | `1`                 |
 | `postfix.podLabels`                             | Add extra labels to pod                                                                         | `{}`                |
@@ -642,11 +642,11 @@ helm uninstall mailu --namespace=mailu-mailserver
 | `rspamd.livenessProbe.initialDelaySeconds`     | Initial delay seconds for livenessProbe                                                        | `10`                |
 | `rspamd.livenessProbe.periodSeconds`           | Period seconds for livenessProbe                                                               | `10`                |
 | `rspamd.livenessProbe.successThreshold`        | Success threshold for livenessProbe                                                            | `1`                 |
-| `rspamd.livenessProbe.timeoutSeconds`          | Timeout seconds for livenessProbe                                                              | `1`                 |
+| `rspamd.livenessProbe.timeoutSeconds`          | Timeout seconds for livenessProbe                                                              | `5`                 |
 | `rspamd.readinessProbe.enabled`                | Enable readinessProbe                                                                          | `true`              |
 | `rspamd.readinessProbe.initialDelaySeconds`    | Initial delay seconds for readinessProbe                                                       | `10`                |
 | `rspamd.readinessProbe.periodSeconds`          | Period seconds for readinessProbe                                                              | `10`                |
-| `rspamd.readinessProbe.timeoutSeconds`         | Timeout seconds for readinessProbe                                                             | `1`                 |
+| `rspamd.readinessProbe.timeoutSeconds`         | Timeout seconds for readinessProbe                                                             | `5`                 |
 | `rspamd.readinessProbe.failureThreshold`       | Failure threshold for readinessProbe                                                           | `3`                 |
 | `rspamd.readinessProbe.successThreshold`       | Success threshold for readinessProbe                                                           | `1`                 |
 | `rspamd.startupProbe.enabled`                  | Enable startupProbe                                                                            | `true`              |
@@ -839,17 +839,17 @@ helm uninstall mailu --namespace=mailu-mailserver
 | `webdav.livenessProbe.initialDelaySeconds`     | Initial delay seconds for livenessProbe                                               | `10`                |
 | `webdav.livenessProbe.periodSeconds`           | Period seconds for livenessProbe                                                      | `10`                |
 | `webdav.livenessProbe.successThreshold`        | Success threshold for livenessProbe                                                   | `1`                 |
-| `webdav.livenessProbe.timeoutSeconds`          | Timeout seconds for livenessProbe                                                     | `1`                 |
+| `webdav.livenessProbe.timeoutSeconds`          | Timeout seconds for livenessProbe                                                     | `5`                 |
 | `webdav.readinessProbe.enabled`                | Enable readinessProbe                                                                 | `true`              |
 | `webdav.readinessProbe.initialDelaySeconds`    | Initial delay seconds for readinessProbe                                              | `10`                |
 | `webdav.readinessProbe.periodSeconds`          | Period seconds for readinessProbe                                                     | `10`                |
-| `webdav.readinessProbe.timeoutSeconds`         | Timeout seconds for readinessProbe                                                    | `1`                 |
+| `webdav.readinessProbe.timeoutSeconds`         | Timeout seconds for readinessProbe                                                    | `5`                 |
 | `webdav.readinessProbe.failureThreshold`       | Failure threshold for readinessProbe                                                  | `3`                 |
 | `webdav.readinessProbe.successThreshold`       | Success threshold for readinessProbe                                                  | `1`                 |
 | `webdav.startupProbe.enabled`                  | Enable startupProbe                                                                   | `false`             |
 | `webdav.startupProbe.initialDelaySeconds`      | Initial delay seconds for startupProbe                                                | `10`                |
 | `webdav.startupProbe.periodSeconds`            | Period seconds for startupProbe                                                       | `10`                |
-| `webdav.startupProbe.timeoutSeconds`           | Timeout seconds for startupProbe                                                      | `1`                 |
+| `webdav.startupProbe.timeoutSeconds`           | Timeout seconds for startupProbe                                                      | `5`                 |
 | `webdav.startupProbe.failureThreshold`         | Failure threshold for startupProbe                                                    | `3`                 |
 | `webdav.startupProbe.successThreshold`         | Success threshold for startupProbe                                                    | `1`                 |
 | `webdav.podLabels`                             | Add extra labels to pod                                                               | `{}`                |

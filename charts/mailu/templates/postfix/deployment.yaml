@@ -127,7 +127,7 @@ spec:
               command:
                 - sh
                 - -c
-                - '! /usr/libexec/postfix/master -t'
+                - 'out=$({ sleep 0.2; printf "QUIT\r\n"; } | nc -w 2 127.0.0.1 25); printf "%s" "$out" | grep -q "^220 " && printf "%s" "$out" | grep -q "^221 "'
           {{- end }}
           {{- if .Values.postfix.livenessProbe.enabled }}
           livenessProbe: {{- include "mailu.tplvalues.render" (dict "value" (omit .Values.postfix.livenessProbe "enabled") "context" $) | nindent 12 }}
@@ -135,7 +135,7 @@ spec:
               command:
                 - sh
                 - -c
-                - '! /usr/libexec/postfix/master -t'
+                - 'out=$({ sleep 0.2; printf "QUIT\r\n"; } | nc -w 2 127.0.0.1 25); printf "%s" "$out" | grep -q "^220 " && printf "%s" "$out" | grep -q "^221 "'
           {{- end }}
           {{- if .Values.postfix.readinessProbe.enabled }}
           readinessProbe: {{- include "mailu.tplvalues.render" (dict "value" (omit .Values.postfix.readinessProbe "enabled") "context" $) | nindent 12 }}
@@ -143,7 +143,7 @@ spec:
               command:
                 - sh
                 - -c
-                - '! /usr/libexec/postfix/master -t'
+                - 'out=$({ sleep 0.2; printf "QUIT\r\n"; } | nc -w 2 127.0.0.1 25); printf "%s" "$out" | grep -q "^220 " && printf "%s" "$out" | grep -q "^221 "'
           {{- end }}
       {{- if .Values.postfix.extraContainers }}
         {{- toYaml .Values.postfix.extraContainers | nindent 8 }}
