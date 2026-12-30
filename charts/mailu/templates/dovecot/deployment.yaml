@@ -133,7 +133,7 @@ spec:
               command:
                 - sh
                 - -c
-                - 'kill -0 `cat /run/dovecot/master.pid`'
+                - 'out=$({ sleep 0.2; printf "a LOGOUT\r\n"; } | nc -w 2 127.0.0.1 143); printf "%s" "$out" | grep -q "^\* OK" && printf "%s" "$out" | grep -q "^a OK" && doveadm service status >/dev/null 2>&1'
           {{- end }}
           {{- if .Values.dovecot.livenessProbe.enabled }}
           livenessProbe: {{- include "mailu.tplvalues.render" (dict "value" (omit .Values.dovecot.livenessProbe "enabled") "context" $) | nindent 12 }}
@@ -141,7 +141,7 @@ spec:
               command:
                 - sh
                 - -c
-                - 'kill -0 `cat /run/dovecot/master.pid`'
+                - 'out=$({ sleep 0.2; printf "a LOGOUT\r\n"; } | nc -w 2 127.0.0.1 143); printf "%s" "$out" | grep -q "^\* OK" && printf "%s" "$out" | grep -q "^a OK" && doveadm service status >/dev/null 2>&1'
           {{- end }}
           {{- if .Values.dovecot.readinessProbe.enabled }}
           readinessProbe: {{- include "mailu.tplvalues.render" (dict "value" (omit .Values.dovecot.readinessProbe "enabled") "context" $) | nindent 12 }}
@@ -149,7 +149,7 @@ spec:
               command:
                 - sh
                 - -c
-                - 'kill -0 `cat /run/dovecot/master.pid`'
+                - 'out=$({ sleep 0.2; printf "a LOGOUT\r\n"; } | nc -w 2 127.0.0.1 143); printf "%s" "$out" | grep -q "^\* OK" && printf "%s" "$out" | grep -q "^a OK" && doveadm service status >/dev/null 2>&1'
           {{- end }}
       {{- if .Values.dovecot.extraContainers }}
         {{- toYaml .Values.dovecot.extraContainers | nindent 8 }}

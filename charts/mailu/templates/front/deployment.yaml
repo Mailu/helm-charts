@@ -175,7 +175,7 @@ spec:
               command:
                 - sh
                 - -c
-                - 'curl -skfLo /dev/null http://127.0.0.1:10204/health && kill -0 `cat /run/dovecot/master.pid`'
+                - 'curl -sf --max-time 1 -o /dev/null http://127.0.0.1:10204/health && out=$({ sleep 0.2; printf "a LOGOUT\r\n"; } | nc -w 2 127.0.0.1 10143); printf "%s" "$out" | grep -q "^\* OK" && printf "%s" "$out" | grep -q "^a OK" && doveadm service status >/dev/null 2>&1'
           {{- end }}
           {{- if .Values.front.livenessProbe.enabled }}
           livenessProbe: {{- include "mailu.tplvalues.render" (dict "value" (omit .Values.front.livenessProbe "enabled") "context" $) | nindent 12 }}
@@ -183,7 +183,7 @@ spec:
               command:
                 - sh
                 - -c
-                - 'curl -skfLo /dev/null http://127.0.0.1:10204/health && kill -0 `cat /run/dovecot/master.pid`'
+                - 'curl -sf --max-time 1 -o /dev/null http://127.0.0.1:10204/health && out=$({ sleep 0.2; printf "a LOGOUT\r\n"; } | nc -w 2 127.0.0.1 10143); printf "%s" "$out" | grep -q "^\* OK" && printf "%s" "$out" | grep -q "^a OK" && doveadm service status >/dev/null 2>&1'
           {{- end }}
           {{- if .Values.front.readinessProbe.enabled }}
           readinessProbe: {{- include "mailu.tplvalues.render" (dict "value" (omit .Values.front.readinessProbe "enabled") "context" $) | nindent 12 }}
@@ -191,7 +191,7 @@ spec:
               command:
                 - sh
                 - -c
-                - 'curl -skfLo /dev/null http://127.0.0.1:10204/health && kill -0 `cat /run/dovecot/master.pid`'
+                - 'curl -sf --max-time 1 -o /dev/null http://127.0.0.1:10204/health && out=$({ sleep 0.2; printf "a LOGOUT\r\n"; } | nc -w 2 127.0.0.1 10143); printf "%s" "$out" | grep -q "^\* OK" && printf "%s" "$out" | grep -q "^a OK" && doveadm service status >/dev/null 2>&1'
           {{- end }}
       {{- if .Values.front.extraContainers }}
         {{- toYaml .Values.front.extraContainers | nindent 8 }}
