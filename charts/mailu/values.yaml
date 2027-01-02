@@ -314,7 +314,7 @@ externalRedis:
   ## @param externalRedis.enabled Set to true to use an external Redis instance (ignored if `redis.enabled` is true)
   enabled: false
 
-  ## @param externalRedis.host Hostname of the external Redis instance
+  ## @param externalRedis.host Hostname of the external Redis instance (evaluated as a template)
   host: ""
 
   ## @param externalRedis.port Port of the external Redis instance
